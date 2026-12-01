@@ -13,31 +13,38 @@ package Rational_Numbers is
       R : Rational
    ) return Integer;
 
+   --  Diagram binary_add
    function "+" (
       X, Y : Rational
    ) return Rational;
 
+   --  Diagram binary_div
    function "/" (
       X, Y : Rational
    ) return Rational;
 
+   --  Diagram binary_mul
    function "*" (
       X, Y : Rational
    ) return Rational;
 
+   --  Diagram binary_sub
    function "-" (
       X, Y : Rational
    ) return Rational;
 
+   --  Diagram cons_int_pos
    function "/" (
       X : Integer;
       Y : Positive
    ) return Rational;
 
+   --  Diagram unary_minus
    function "-" (
       X : Rational
    ) return Rational;
 
+   --  Diagram unary_plus
    function "+" (
       X : Rational
    ) return Rational;

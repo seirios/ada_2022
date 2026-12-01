@@ -3,6 +3,7 @@ package Reservation_System is
 
    type Reservation is interface;
 
+   --  Diagram R.Make
    procedure Make (
       R : in out Reservation
    )
@@ -32,12 +33,14 @@ private
          Seat_Number : String (1 .. 3) := "   ";
       end record;
 
+   --  Diagram BR.Make
    overriding
    procedure Make (
       BR : in out Basic_Reservation
    )
    is null;
 
+   --  Diagram BR.Select_Seat
    not overriding
    procedure Select_Seat (
       BR : in out Basic_Reservation
@@ -62,18 +65,21 @@ private
          Food : Meal_Type;
       end record;
 
+   --  Diagram NR.Make
    overriding
    procedure Make (
       NR : in out Nice_Reservation
    )
    is null;
 
+   --  Diagram NR.Order_Meal
    not overriding
    procedure Order_Meal (
       NR : Nice_Reservation
    )
    is null;
 
+   --  Diagram NR.Select_Seat
    overriding
    procedure Select_Seat (
       NR : in out Nice_Reservation
@@ -88,18 +94,21 @@ private
          Destination : Address;
       end record;
 
+   --  Diagram PR.Arrange_Limo
    not overriding
    procedure Arrange_Limo (
       PR : Posh_Reservation
    )
    is null;
 
+   --  Diagram PR.Make
    overriding
    procedure Make (
       PR : in out Posh_Reservation
    )
    is null;
 
+   --  Diagram PR.Order_Meal
    overriding
    procedure Order_Meal (
       PR : Posh_Reservation

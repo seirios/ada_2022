@@ -19,6 +19,7 @@ package body Rational_Numbers is
       return R.Num;
    end Numerator;
 
+   --  Diagram binary_add
    function "+" (
       X, Y : Rational
    ) return Rational
@@ -30,6 +31,7 @@ package body Rational_Numbers is
          X.Den * Y.Den));
    end "+";
 
+   --  Diagram binary_div
    function "/" (
       X, Y : Rational
    ) return Rational
@@ -50,6 +52,7 @@ package body Rational_Numbers is
          Den => D));
    end "/";
 
+   --  Diagram binary_mul
    function "*" (
       X, Y : Rational
    ) return Rational
@@ -60,6 +63,7 @@ package body Rational_Numbers is
          X.Den * Y.Den));
    end "*";
 
+   --  Diagram binary_sub
    function "-" (
       X, Y : Rational
    ) return Rational
@@ -71,6 +75,7 @@ package body Rational_Numbers is
          X.Den * Y.Den));
    end "-";
 
+   --  Diagram cons_int_pos
    function "/" (
       X : Integer;
       Y : Positive
@@ -82,6 +87,7 @@ package body Rational_Numbers is
          Den => Y));
    end "/";
 
+   --  Diagram unary_minus
    function "-" (
       X : Rational
    ) return Rational
@@ -90,6 +96,7 @@ package body Rational_Numbers is
       return (-X.Num, X.Den);
    end "-";
 
+   --  Diagram unary_plus
    function "+" (
       X : Rational
    ) return Rational
