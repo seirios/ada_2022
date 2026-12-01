@@ -17,6 +17,13 @@ package Test_Cases is
       --  Item 462
       private;
 
+   type Private_Type_Tagged_With is
+      --  Item 670
+      tagged private
+   with
+      --  Item 669
+      Type_Invariant'Class => Check_In (Private_Type_Tagged_With);
+
    type Limited_Type is limited
       record
          --  Item 321
@@ -102,6 +109,13 @@ package Test_Cases is
    subtype Simple_Subtype is
       --  Item 117
       Simple_Type range 0 .. 10;
+
+   function Check_In (
+      T : Private_Type_Tagged_With
+   ) return Boolean
+   with
+      --  Item 679
+      Inline;
 
    procedure Declare_Block;
 
@@ -195,4 +209,10 @@ private
    type Private_Type is
       --  Item 309
       range 0 .. 9;
+
+   type Private_Type_Tagged_With is tagged
+      record
+         --  Item 671
+         X, Y : Float range -1.0 .. +1.0;
+      end record;
 end Test_Cases;

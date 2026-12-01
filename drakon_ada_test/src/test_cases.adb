@@ -119,7 +119,7 @@ package body Test_Cases is
       X : Integer
    ) return Integer
    is
-      --  Item 265
+      --  Item 682
       (if X > 0 then 1 elsif X < 0 then -1 else 0);
 
    function Simple_Expr_Func_With (
@@ -142,6 +142,13 @@ package body Test_Cases is
       --  Item 592
       return X;
    end Simple_Silhouette;
+
+   function Check_In (
+      T : Private_Type_Tagged_With
+   ) return Boolean
+   is
+      --  Item 678
+      (T.X**2 + T.Y**2 <= 1.0);
 
    procedure Declare_Block
    is begin
