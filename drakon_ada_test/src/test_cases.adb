@@ -103,6 +103,15 @@ package body Test_Cases is
    )
    is null;
 
+   procedure Null_Procedure_With (
+      X : Integer;
+      Y : Integer
+   )
+   is null
+   with
+      --  Item 639
+      Inline;
+
    function Separate_Function return Integer
    is separate;
 
@@ -112,6 +121,16 @@ package body Test_Cases is
    is
       --  Item 265
       (if X > 0 then 1 elsif X < 0 then -1 else 0);
+
+   function Simple_Expr_Func_With (
+      X : Integer
+   ) return Integer
+   is
+      --  Item 632
+      (if X > 0 then 1 elsif X < 0 then -1 else 0)
+   with
+      --  Item 633
+      Inline;
 
    function Simple_Silhouette return Integer
    is
@@ -431,6 +450,14 @@ package body Test_Cases is
       end;
    end Simple_Begin;
 
+   procedure Simple_Begin_With
+   is begin
+      begin
+         --  Item 645
+         Put_Line ("In block");
+      end;
+   end Simple_Begin_With;
+
    procedure Simple_Exception (
       X : Integer
    )
@@ -497,6 +524,28 @@ package body Test_Cases is
       --  Item 339
       Put_Line (Nested_Function (Y)'Image);
    end Simple_Nested_Function;
+
+   procedure Simple_Nested_Function_With (
+      X : Integer
+   )
+   is
+      --  Item 663
+      Y : constant Integer := X + 1;
+      --  Item 661
+      function Nested_Function_With (
+         X : Integer
+      ) return Integer
+      with
+            --  Item 655
+            Inline
+      is begin
+         --  Item 654
+         return X + 1;
+      end Nested_Function_With;
+   begin
+      --  Item 662
+      Put_Line (Nested_Function_With (Y)'Image);
+   end Simple_Nested_Function_With;
 
    procedure Simple_Nested_Type (
       X : Integer

@@ -151,6 +151,11 @@ package Test_Cases is
 
    procedure Simple_Begin;
 
+   procedure Simple_Begin_With
+   with
+      --  Item 648
+      Inline;
+
    procedure Simple_Exception (
       X : Integer
    );
@@ -160,6 +165,10 @@ package Test_Cases is
    procedure Simple_Loop_Negate;
 
    procedure Simple_Nested_Function (
+      X : Integer
+   );
+
+   procedure Simple_Nested_Function_With (
       X : Integer
    );
 
