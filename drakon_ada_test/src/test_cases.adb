@@ -115,18 +115,11 @@ package body Test_Cases is
    function Separate_Function return Integer
    is separate;
 
-   function Simple_Expr_Func (
-      X : Integer
-   ) return Integer
-   is
-      --  Item 682
-      (if X > 0 then 1 elsif X < 0 then -1 else 0);
-
    function Simple_Expr_Func_With (
       X : Integer
    ) return Integer
    is
-      --  Item 632
+      --  Item 684
       (if X > 0 then 1 elsif X < 0 then -1 else 0)
    with
       --  Item 633
@@ -147,7 +140,7 @@ package body Test_Cases is
       T : Private_Type_Tagged_With
    ) return Boolean
    is
-      --  Item 678
+      --  Item 685
       (T.X**2 + T.Y**2 <= 1.0);
 
    procedure Declare_Block
@@ -481,6 +474,13 @@ package body Test_Cases is
             Put_Line ("Bad integer");
       end;
    end Simple_Exception;
+
+   function Simple_Expr_Func (
+      X : Integer
+   ) return Integer
+   is
+      --  Item 683
+      (if X > 0 then 1 elsif X < 0 then -1 else 0);
 
    procedure Simple_Loop
    is

@@ -174,6 +174,10 @@ package Test_Cases is
       X : Integer
    );
 
+   function Simple_Expr_Func (
+      X : Integer
+   ) return Integer;
+
    procedure Simple_Loop;
 
    procedure Simple_Loop_Negate;
