@@ -2,6 +2,7 @@
 private
 package Rat_Stack.Data is
 
+   --  Diagram Data
    --  Item 6
    Max : constant := 4; --  stack size
    Top : Integer := 0;

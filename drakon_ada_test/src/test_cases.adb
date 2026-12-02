@@ -121,9 +121,9 @@ package body Test_Cases is
    is
       --  Item 684
       (if X > 0 then 1 elsif X < 0 then -1 else 0)
-   with
-      --  Item 633
-      Inline;
+      with
+         --  Item 633
+         Inline;
 
    function Simple_Silhouette return Integer
    is
@@ -135,13 +135,6 @@ package body Test_Cases is
       --  Item 592
       return X;
    end Simple_Silhouette;
-
-   function Check_In (
-      T : Private_Type_Tagged_With
-   ) return Boolean
-   is
-      --  Item 685
-      (T.X**2 + T.Y**2 <= 1.0);
 
    procedure Declare_Block
    is begin
@@ -474,13 +467,6 @@ package body Test_Cases is
             Put_Line ("Bad integer");
       end;
    end Simple_Exception;
-
-   function Simple_Expr_Func (
-      X : Integer
-   ) return Integer
-   is
-      --  Item 683
-      (if X > 0 then 1 elsif X < 0 then -1 else 0);
 
    procedure Simple_Loop
    is

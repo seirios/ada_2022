@@ -50,21 +50,27 @@ package Test_Cases is
    type Simple_Array is
       --  Item 289
       array (1 .. 10) of Integer
-      with Default_Component_Value => 0;
+      with
+         --  Item 184
+         Default_Component_Value => 0;
 
    type Simple_Enum is
       (Red,
       Amber,
       Green,
       White)
-      with Default_Value => Red;
+      with
+         --  Item 130
+         Default_Value => Red;
 
    type Simple_Enum_Repr is
       (Red,
       Amber,
       Green,
       White)
-      with Default_Value => Red;
+      with
+         --  Item 479
+         Default_Value => Red;
    --  Item 482
    for Simple_Enum_Repr use
       (Red => 4,
@@ -93,7 +99,9 @@ package Test_Cases is
          A : Integer;
          B : Integer;
       end record
-      with Object_Size => 72;
+      with
+         --  Item 471
+         Object_Size => 72;
    --  Item 470
    for Simple_Record_Repr use
       record
@@ -106,16 +114,16 @@ package Test_Cases is
       --  Item 290
       new Integer;
 
-   subtype Simple_Subtype is
-      --  Item 117
-      Simple_Type range 0 .. 10;
-
+   --  Diagram Check_In_Export
+   --  Item 691
    function Check_In (
       T : Private_Type_Tagged_With
    ) return Boolean
-   with
-      --  Item 679
-      Inline;
+   with Inline;
+
+   subtype Simple_Subtype is
+      --  Item 117
+      Simple_Type range 0 .. 10;
 
    procedure Declare_Block;
 
@@ -176,7 +184,10 @@ package Test_Cases is
 
    function Simple_Expr_Func (
       X : Integer
-   ) return Integer;
+   ) return Integer
+   is
+      --  Item 683
+      (if X > 0 then 1 elsif X < 0 then -1 else 0);
 
    procedure Simple_Loop;
 
@@ -219,4 +230,11 @@ private
          --  Item 671
          X, Y : Float range -1.0 .. +1.0;
       end record;
+
+   function Check_In (
+      T : Private_Type_Tagged_With
+   ) return Boolean
+   is
+      --  Item 685
+      (T.X**2 + T.Y**2 <= 1.0);
 end Test_Cases;

@@ -3,6 +3,7 @@ with Rational_Numbers;
 use Rational_Numbers;
 package Rat_Stack is
 
+   --  Diagram Error
    --  Item 32
    Error : exception;
 
