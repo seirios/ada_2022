@@ -24,6 +24,13 @@ package Test_Cases is
       --  Item 669
       Type_Invariant'Class => Check_In (Private_Type_Tagged_With);
 
+   function Check_In (
+      T : Private_Type_Tagged_With
+   ) return Boolean
+   with
+      --  Item 679
+      Inline;
+
    type Limited_Type is limited
       record
          --  Item 321
@@ -113,13 +120,6 @@ package Test_Cases is
    type Simple_Type is
       --  Item 290
       new Integer;
-
-   --  Diagram Check_In_Export
-   --  Item 691
-   function Check_In (
-      T : Private_Type_Tagged_With
-   ) return Boolean
-   with Inline;
 
    subtype Simple_Subtype is
       --  Item 117
