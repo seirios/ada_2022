@@ -38,6 +38,11 @@ package Test_Cases is
          X : Float;
       end record;
 
+   type Matrix is
+      --  Item 704
+      array (Integer range <>, Integer range <>)
+         of Float;
+
    type Multi_Record is
       record
          --  Item 353
@@ -60,6 +65,14 @@ package Test_Cases is
       with
          --  Item 184
          Default_Component_Value => 0;
+
+   type Simple_Discriminated (
+      Order : Positive
+   ) is
+      record
+         --  Item 698
+         Mat : Matrix (1 .. Order, 1 .. Order);
+      end record;
 
    type Simple_Enum is
       (Red,
