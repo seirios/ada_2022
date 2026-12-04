@@ -451,6 +451,17 @@ package body Test_Cases is
       end;
    end Simple_Begin_With;
 
+   procedure Simple_Begin_With_Is
+   is
+      --  Item 714
+      X : constant := 1.32;
+   begin
+      begin
+         --  Item 710
+         Put_Line ("In block: " & X'Image);
+      end;
+   end Simple_Begin_With_Is;
+
    procedure Simple_Exception (
       X : Integer
    )

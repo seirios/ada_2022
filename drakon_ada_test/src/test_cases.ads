@@ -13,6 +13,10 @@ package Test_Cases is
       --  Item 460
       limited private;
 
+   type Polynomial is
+      --  Item 727
+      private;
+
    type Private_Type is
       --  Item 462
       private;
@@ -30,6 +34,10 @@ package Test_Cases is
    with
       --  Item 679
       Inline;
+
+   type Integer_Vector is
+      --  Item 720
+      array (Integer range <>) of Integer;
 
    type Limited_Type is limited
       record
@@ -191,6 +199,11 @@ package Test_Cases is
       --  Item 648
       Inline;
 
+   procedure Simple_Begin_With_Is
+   with
+      --  Item 713
+      Inline;
+
    procedure Simple_Exception (
       X : Integer
    );
@@ -232,6 +245,14 @@ private
       record
          --  Item 315
          X, Y : Integer;
+      end record;
+
+   type Polynomial (
+      N : Integer := 0
+   ) is
+      record
+         --  Item 726
+         A : Integer_Vector (0 .. N);
       end record;
 
    type Private_Type is
