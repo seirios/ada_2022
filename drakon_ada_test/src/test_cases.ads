@@ -13,6 +13,8 @@ package Test_Cases is
       --  Item 460
       limited private;
 
+   type Polynomial is private;
+
    type Private_Type is
       --  Item 462
       private;
@@ -137,10 +139,6 @@ package Test_Cases is
    type Simple_Type is
       --  Item 290
       new Integer;
-
-   --  Diagram Polynomial_Visible
-   --  Item 732
-   type Polynomial is private;
 
    subtype Simple_Subtype is
       --  Item 117
