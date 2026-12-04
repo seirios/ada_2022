@@ -140,6 +140,26 @@ package Test_Cases is
       --  Item 290
       new Integer;
 
+   type Simple_Variant (
+      T : Boolean
+   ) is
+      --  Item 739
+      record
+         --  Item 741
+         A : Integer;
+         --  Item 742
+         Z : Integer;
+         --  Item 743
+         case T is
+         when True =>
+            --  Item 751
+            B : Integer;
+         when False =>
+            --  Item 752
+            C : Float;
+         end case;
+      end record;
+
    subtype Simple_Subtype is
       --  Item 117
       Simple_Type range 0 .. 10;
