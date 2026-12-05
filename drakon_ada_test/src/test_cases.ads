@@ -172,6 +172,10 @@ package Test_Cases is
       --  Item 117
       Simple_Type range 0 .. 10;
 
+   procedure Body_Exception (
+      X : Integer
+   );
+
    procedure Declare_Block;
 
    procedure Declare_Block_Named_Nested;

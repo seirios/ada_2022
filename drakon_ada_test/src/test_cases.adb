@@ -136,6 +136,25 @@ package body Test_Cases is
       return X;
    end Simple_Silhouette;
 
+   procedure Body_Exception (
+      X : Integer
+   )
+   is
+      --  Item 402
+      A : Integer range 0 .. 2;
+   begin
+      --  Item 404
+      A := X;
+   --  Item 799
+   exception
+      when Constraint_Error =>
+         --  Item 806
+         Put_Line ("Bad integer");
+      when Program_Error =>
+         --  Item 805
+         Put_Line ("Bad program");
+   end Body_Exception;
+
    procedure Declare_Block
    is begin
       declare
@@ -334,16 +353,16 @@ package body Test_Cases is
    )
    is begin
       declare
-         --  Item 402
+         --  Item 793
          A : Integer range 0 .. 2;
       begin
-         --  Item 404
+         --  Item 794
          A := X;
       exception
-         --  Item 405
+         --  Item 795
          when Constraint_Error =>
             Put_Line ("Bad integer");
-         --  item 406
+         --  item 796
          when Program_Error =>
             Put_Line ("Bad program");
       end;
@@ -428,10 +447,11 @@ package body Test_Cases is
       --  Item 388
       exception
          when Constraint_Error =>
-            --  Item 394
+            --  Item 787
             Put_Line ("Bad integer");
-         when others =>
-            null;
+         when Program_Error =>
+            --  Item 786
+            Put_Line ("Bad program");
       end;
    end Select_Exception;
 
