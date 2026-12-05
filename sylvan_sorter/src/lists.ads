@@ -30,8 +30,9 @@ package Lists is
 private
 
    type Cell is
+      --  Item 53
       record
-         --  Item 17
+         --  Item 55
          Next : access Cell;
          Value : Integer;
       end record;

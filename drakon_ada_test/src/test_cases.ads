@@ -24,7 +24,8 @@ package Test_Cases is
       tagged private
    with
       --  Item 669
-      Type_Invariant'Class => Check_In (Private_Type_Tagged_With);
+      Type_Invariant'Class =>
+         Check_In (Private_Type_Tagged_With);
 
    function Check_In (
       T : Private_Type_Tagged_With
@@ -38,8 +39,9 @@ package Test_Cases is
       array (Integer range <>) of Integer;
 
    type Limited_Type is limited
+      --  Item 770
       record
-         --  Item 321
+         --  Item 772
          A : Integer;
          X : Float;
       end record;
@@ -50,18 +52,20 @@ package Test_Cases is
          of Float;
 
    type Multi_Record is
+      --  Item 779
       record
-         --  Item 353
+         --  Item 781
          A : Integer;
-         --  item 355
+         --  Item 782
          B : Character;
       end record;
    --  Item 473
    for Multi_Record'Size use 64;
 
    type Simple_Abstract_Tagged is abstract tagged
+      --  Item 773
       record
-         --  Item 454
+         --  Item 775
          X : Integer;
       end record;
 
@@ -75,8 +79,9 @@ package Test_Cases is
    type Simple_Discriminated (
       Order : Positive
    ) is
+      --  Item 761
       record
-         --  Item 698
+         --  Item 763
          Mat : Matrix (1 .. Order, 1 .. Order);
       end record;
 
@@ -107,8 +112,9 @@ package Test_Cases is
    type Simple_Interface is interface;
 
    type Simple_Record is
+      --  Item 752
       record
-         --  Item 196
+         --  Item 754
          A : Integer;
          B : Character;
       end record;
@@ -116,12 +122,13 @@ package Test_Cases is
    for Simple_Record'Size use 64;
 
    type Simple_Record_Null is
-      --  Item 190
+      --  Item 751
       null record;
 
    type Simple_Record_Repr is
+      --  Item 755
       record
-         --  Item 469
+         --  Item 757
          A : Integer;
          B : Integer;
       end record
@@ -130,8 +137,9 @@ package Test_Cases is
          Object_Size => 72;
    --  Item 470
    for Simple_Record_Repr use
+      --  Item 758
       record
-         --  Item 472
+         --  Item 760
          A at 0 range 0 .. 31;
          B at 5 range 0 .. 31;
       end record;
@@ -152,10 +160,10 @@ package Test_Cases is
          --  Item 743
          case T is
          when True =>
-            --  Item 751
+            --  Item 749
             B : Integer;
          when False =>
-            --  Item 752
+            --  Item 750
             C : Float;
          end case;
       end record;
@@ -254,22 +262,25 @@ package Test_Cases is
 private
 
    type Explicit_Limited_Private_Type is limited
+      --  Item 764
       record
-         --  Item 448
+         --  Item 766
          X, Y : Integer;
       end record;
 
    type Limited_Private_Type is
+      --  Item 767
       record
-         --  Item 315
+         --  Item 769
          X, Y : Integer;
       end record;
 
    type Polynomial (
       N : Integer := 0
    ) is
+      --  Item 783
       record
-         --  Item 726
+         --  Item 785
          A : Integer_Vector (0 .. N);
       end record;
 
@@ -278,8 +289,9 @@ private
       range 0 .. 9;
 
    type Private_Type_Tagged_With is tagged
+      --  Item 776
       record
-         --  Item 671
+         --  Item 778
          X, Y : Float range -1.0 .. +1.0;
       end record;
 

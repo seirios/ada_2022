@@ -42,8 +42,9 @@ private
       access Node;
 
    type Node is
+      --  Item 67
       record
-         --  Item 11
+         --  Item 69
          Left, Right : Tree;
          Value : Integer;
       end record;

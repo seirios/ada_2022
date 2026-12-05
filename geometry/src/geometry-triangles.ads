@@ -4,8 +4,9 @@ package Geometry.Triangles is
    type Triangle is
       --  Item 24
       new Object with
+      --  Item 27
       record
-         --  Item 25
+         --  Item 29
          A, B, C : Float;
       end record;
 

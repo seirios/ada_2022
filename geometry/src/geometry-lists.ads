@@ -6,8 +6,9 @@ package Geometry.Lists is
       access Object'Class;
 
    type Cell is
+      --  Item 29
       record
-         --  Item 23
+         --  Item 31
          Next : access Cell;
          Element : Pointer;
       end record;

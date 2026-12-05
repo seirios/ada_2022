@@ -4,8 +4,9 @@ package Geometry.Squares is
    type Square is
       --  Item 24
       new Object with
+      --  Item 26
       record
-         --  Item 25
+         --  Item 28
          Side : Float;
       end record;
 

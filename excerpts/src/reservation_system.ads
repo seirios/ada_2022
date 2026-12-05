@@ -26,8 +26,9 @@ private
    type Basic_Reservation is
       --  Item 127
       new Reservation with
+      --  Item 154
       record
-         --  Item 126
+         --  Item 156
          Flight_Number : Integer;
          Date_Of_Travel : Date;
          Seat_Number : String (1 .. 3) := "   ";
@@ -59,8 +60,9 @@ private
    type Nice_Reservation is
       --  Item 133
       new Basic_Reservation with
+      --  Item 157
       record
-         --  Item 135
+         --  Item 159
          Seat_Sort : Position;
          Food : Meal_Type;
       end record;
@@ -89,8 +91,9 @@ private
    type Posh_Reservation is
       --  Item 141
       new Nice_Reservation with
+      --  Item 160
       record
-         --  Item 143
+         --  Item 162
          Destination : Address;
       end record;
 

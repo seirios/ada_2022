@@ -106,10 +106,6 @@ Can be used to define enumerations too.
 
 Used to define a container aggregate, values in bottom box, one per line. Values are merged separated by ','.
 
-#### record
-
-Used to define records, fields in bottom box (with semicolons, to support long initial values with line breaks).
-
 #### exception
 
 Used to define exception handlers, alternative in bottom box. When merged, all alternatives appear in definition order in a single `exception` block.

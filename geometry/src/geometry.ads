@@ -2,8 +2,9 @@
 package Geometry is
 
    type Object is abstract tagged
+      --  Item 45
       record
-         --  Item 17
+         --  Item 47
          X_Coord : Float;
          Y_Coord : Float;
       end record;

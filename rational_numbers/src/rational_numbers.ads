@@ -52,8 +52,9 @@ package Rational_Numbers is
 private
 
    type Rational is
+      --  Item 68
       record
-         --  Item 6
+         --  Item 70
          Num : Integer := 0;
          Den : Positive := 1;
       end record;
