@@ -14,8 +14,8 @@ is begin
          --  Item 11
          exit;
       exception
-         --  Item 15
          when Data_Error =>
+            --  Item 26
             Skip_Line;
             New_Line;
             Put_Line ("Not a rational, try again ");

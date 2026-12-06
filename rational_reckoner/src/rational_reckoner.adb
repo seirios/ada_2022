@@ -27,7 +27,6 @@ begin
          --  Item 19
          Get (C);
          Process (C);
-      --  Item 25
       exception
          when Rat_Stack.Error =>
             --  Item 22

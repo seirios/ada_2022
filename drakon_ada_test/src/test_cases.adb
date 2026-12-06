@@ -152,7 +152,6 @@ package body Test_Cases is
    begin
       --  Item 404
       A := X;
-   --  Item 799
    exception
       when Constraint_Error =>
          --  Item 806
@@ -366,11 +365,11 @@ package body Test_Cases is
          --  Item 794
          A := X;
       exception
-         --  Item 795
          when Constraint_Error =>
+            --  Item 825
             Put_Line ("Bad integer");
-         --  item 796
          when Program_Error =>
+            --  Item 824
             Put_Line ("Bad program");
       end;
    end Multi_Exception;
@@ -453,7 +452,6 @@ package body Test_Cases is
       begin
          --  Item 395
          A := X;
-      --  Item 388
       exception
          when Constraint_Error =>
             --  Item 787
@@ -502,8 +500,8 @@ package body Test_Cases is
          --  Item 372
          A := X;
       exception
-         --  Item 396
          when Constraint_Error =>
+            --  Item 833
             Put_Line ("Bad integer");
       end;
    end Simple_Exception;
