@@ -43,7 +43,6 @@ begin
       Print_Top;
       R := Pop;
    when ' ' =>
-      --  Item 40
       null;
    when 'X' | 'x' =>
       --  Item 38

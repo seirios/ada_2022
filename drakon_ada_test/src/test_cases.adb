@@ -419,6 +419,8 @@ package body Test_Cases is
             --  Item 95
             Put_Line ("function");
          end if;
+      when 'X' =>
+         null;
       when 'T' =>
          --  Item 108
          Put_Line ("type");
