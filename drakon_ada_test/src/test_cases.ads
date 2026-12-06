@@ -34,6 +34,10 @@ package Test_Cases is
       --  Item 679
       Inline;
 
+   function Visible_Expr_Func (
+      X : Integer
+   ) return Integer;
+
    type Integer_Vector is
       --  Item 720
       array (Integer range <>) of Integer;

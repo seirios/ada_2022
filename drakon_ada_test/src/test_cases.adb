@@ -136,6 +136,13 @@ package body Test_Cases is
       return X;
    end Simple_Silhouette;
 
+   function Visible_Expr_Func (
+      X : Integer
+   ) return Integer
+   is
+      --  Item 816
+      (if X > 0 then 1 elsif X < 0 then -1 else 0);
+
    procedure Body_Exception (
       X : Integer
    )
