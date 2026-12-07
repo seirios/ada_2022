@@ -562,13 +562,17 @@ package body Test_Cases is
    is
       --  Item 663
       Y : constant Integer := X + 1;
-      --  Item 661
+      --  Item 834
       function Nested_Function_With (
          X : Integer
       ) return Integer
       with
             --  Item 655
-            Inline
+            Inline;
+      --  Item 661
+      function Nested_Function_With (
+         X : Integer
+      ) return Integer
       is begin
          --  Item 654
          return X + 1;
