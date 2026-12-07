@@ -567,8 +567,8 @@ package body Test_Cases is
          X : Integer
       ) return Integer
       with
-            --  Item 655
-            Inline;
+         --  Item 655
+         Inline;
       function Nested_Function_With (
          X : Integer
       ) return Integer
