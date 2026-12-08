@@ -13,7 +13,7 @@ package Test_Cases is
       --  Item 460
       is limited private;
 
-   type Polynomial is private;
+   type Private_Hidden_Discriminant is private;
 
    type Private_Type
       --  Item 462
@@ -25,9 +25,9 @@ package Test_Cases is
    with
       --  Item 669
       Type_Invariant'Class =>
-         Check_In (Private_Type_Tagged_With);
+         Invariant_Check (Private_Type_Tagged_With);
 
-   function Check_In (
+   function Invariant_Check (
       T : Private_Type_Tagged_With
    ) return Boolean
    with
@@ -180,12 +180,6 @@ package Test_Cases is
       X : Integer
    );
 
-   generic
-	type Thing is private;
-   procedure CAB (
-      A, B, C : in out Thing
-   );
-
    procedure Declare_Block;
 
    procedure Declare_Block_Named_Nested;
@@ -200,12 +194,6 @@ package Test_Cases is
       X : Integer
    );
 
-   generic
-	type Item is private;
-   procedure Exchange (
-      X, Y : in out Item
-   );
-
    function Extended_Return return Simple_Array;
 
    procedure For_Loop;
@@ -217,6 +205,18 @@ package Test_Cases is
    procedure For_Loop_Nested_When;
 
    procedure For_Loop_When;
+
+   generic
+   type Thing is private;
+   procedure Generic_Instance (
+      A, B, C : in out Thing
+   );
+
+   generic
+   type Item is private;
+   procedure Generic_Procedure (
+      X, Y : in out Item
+   );
 
    procedure Multi_Exception (
       X : Integer
@@ -295,7 +295,7 @@ private
          X, Y : Integer;
       end record;
 
-   type Polynomial (
+   type Private_Hidden_Discriminant (
       N : Integer := 0
    ) is
       --  Item 783
@@ -315,7 +315,7 @@ private
          X, Y : Float range -1.0 .. +1.0;
       end record;
 
-   function Check_In (
+   function Invariant_Check (
       T : Private_Type_Tagged_With
    ) return Boolean
    is

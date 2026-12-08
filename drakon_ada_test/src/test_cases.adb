@@ -6,9 +6,10 @@ package body Test_Cases is
       --  Item 298
       range 0 .. 1;
 
-   --  Diagram Swap_Float
+   --  Diagram Declare_Generic_Instance
    --  Item 847
-   procedure Swap_Float is new Exchange (Float);
+   procedure Swap_Float is
+      new Generic_Procedure (Float);
 
    function Complex_Silhouette (
       Flag1 : Boolean;
@@ -165,19 +166,6 @@ package body Test_Cases is
          Put_Line ("Bad program");
    end Body_Exception;
 
-   procedure CAB (
-      A, B, C : in out Thing
-   )
-   is
-      --  Item 853
-      procedure Swap is
-         new Exchange (Item => Thing);
-   begin
-      --  Item 854
-      Swap (A, B);
-      Swap (A, C);
-   end CAB;
-
    procedure Declare_Block
    is begin
       declare
@@ -273,17 +261,6 @@ package body Test_Cases is
          Put_Line (Nested_Type (X)'Image);
       end;
    end Declare_Nested_Type;
-
-   procedure Exchange (
-      X, Y : in out Item
-   )
-   is
-      --  Item 841
-      T : Item;
-   begin
-      --  Item 840
-      T := X; X := Y; Y := T;
-   end Exchange;
 
    function Extended_Return return Simple_Array
    is begin
@@ -381,6 +358,30 @@ package body Test_Cases is
          Put_Line (I'Image);
       end loop;
    end For_Loop_When;
+
+   procedure Generic_Instance (
+      A, B, C : in out Thing
+   )
+   is
+      --  Item 853
+      procedure Swap is
+         new Generic_Procedure (Item => Thing);
+   begin
+      --  Item 854
+      Swap (A, B);
+      Swap (A, C);
+   end Generic_Instance;
+
+   procedure Generic_Procedure (
+      X, Y : in out Item
+   )
+   is
+      --  Item 841
+      T : Item;
+   begin
+      --  Item 840
+      T := X; X := Y; Y := T;
+   end Generic_Procedure;
 
    procedure Multi_Exception (
       X : Integer
