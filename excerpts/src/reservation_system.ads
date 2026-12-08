@@ -9,17 +9,17 @@ package Reservation_System is
    )
    is abstract;
 
-   type Basic_Reservation is
+   type Basic_Reservation
       --  Item 125
-      new Reservation with private;
+      is new Reservation with private;
 
-   type Nice_Reservation is
+   type Nice_Reservation
       --  Item 134
-      new Reservation with private;
+      is new Reservation with private;
 
-   type Posh_Reservation is
+   type Posh_Reservation
       --  Item 142
-      new Reservation with private;
+      is new Reservation with private;
 
 private
 

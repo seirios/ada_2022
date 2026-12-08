@@ -5,23 +5,23 @@ package Test_Cases is
       --  Item 291
       new Positive;
 
-   type Explicit_Limited_Private_Type is
+   type Explicit_Limited_Private_Type
       --  Item 461
-      limited private;
+      is limited private;
 
-   type Limited_Private_Type is
+   type Limited_Private_Type
       --  Item 460
-      limited private;
+      is limited private;
 
    type Polynomial is private;
 
-   type Private_Type is
+   type Private_Type
       --  Item 462
-      private;
+      is private;
 
-   type Private_Type_Tagged_With is
+   type Private_Type_Tagged_With
       --  Item 670
-      tagged private
+      is tagged private
    with
       --  Item 669
       Type_Invariant'Class =>
