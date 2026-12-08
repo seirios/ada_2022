@@ -596,10 +596,7 @@ package body Test_Cases is
       ) return Integer
       with
          --  Item 655
-         Inline;
-      function Nested_Function_With (
-         X : Integer
-      ) return Integer
+         Inline
       is begin
          --  Item 654
          return X + 1;
