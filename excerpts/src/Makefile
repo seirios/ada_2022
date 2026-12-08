@@ -1,7 +1,7 @@
 DRN_FILES := $(wildcard *.drn)
 ADB_FILES := $(subst .drn,.adb,$(DRN_FILES))
 
-ADS_FILES := reservation_system.ads
+ADS_FILES := reservation_system.ads set_of.ads
 ADB_FILES := $(filter-out $(subst .ads,.adb,$(ADS_FILES)),$(ADB_FILES))
 
 .PHONY: all
