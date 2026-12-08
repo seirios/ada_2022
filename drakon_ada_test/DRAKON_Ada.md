@@ -35,7 +35,7 @@ Each .drn file has a description which can have the following optional sections:
 
 ### Diagrams
 
-Diagrams inside a .drn file correspond to subprograms (functions or procedures), types or general declarations.
+Diagrams inside a .drn file correspond to language elements: subprograms, types, etc.
 
 Diagrams consist of the following:
 
@@ -72,12 +72,15 @@ The DRAKON Ada-specific keywords appearing in the parameter box are:
 + `name:<name>`, which allows setting the name of the generated subprogram regardless of diagram name
 
   + Since diagram names must be unique, this is required for overloading
+
 + `order:<val>`, which allows manual control over the order in which declarations appear in the generated output
+
   + Default sorting is alphabetical
   + All declarations have `order:0` implicitly
   + To have something appear before/after, use negative/positive values for `order`
 
 + `nested`, which allows nested insertion of diagrams (see below)
+
   + A diagram with `nested` has no code generated except as an insertion
 
 ### Declaration placement
@@ -100,27 +103,22 @@ At each `order` level, declarations are emitted in the following order:
 + Then come general declarations;
 + Finally come subprograms.
 
+### Diagram types
+
+Diagram type is controlled by keywords.
+
++ No keywords => a subprogram, procedure or function based on presence of 'return' line in parameter box
++ 'type' => a type
++ 'subtype' => a subtype
++ 'declare' => a general declaration
+
 ### Shelves
 
-In DRAKON Ada, shelf icons are used to represent special actions.
+In DRAKON Ada, shelf icons are used to represent special actions, given by the word in the top box.
 
 All shelves except 'for' and '<<>>' merge when present in succession.
 
-Available shelves are (single word in top box):
-
-#### for
-
-Emits a representation clause, text after 'for' and up to 'use' in bottom box.
-
-Used to have proper indentation of representation clauses included in the diagram defining a type (for locality).
-
-#### <<>>
-
-Used to define a label, label name in bottom box;
-
-#### when
-
-Used to define a loop filter (Ada 2022), condition in bottom box. When merged takes 'and then' of all conditions.
+Available shelves are (alphabetically):
 
 #### ()
 
@@ -132,26 +130,48 @@ Can be used to define enumerations too.
 
 Used to define a container aggregate, values in bottom box, one per line. Values are joined with ','.
 
+#### <<>>
+
+Used to define a label, label name in bottom box.
+
 #### declare
 
-Used to provide declarations in a `declare` block before `begin`, declarations in bottom box. May be intercalated with 'declare' insertions.
+Used to provide declarations in a `declare` block before `begin`, declarations in bottom box.
 
-Used to provide declarations in the declarative region of a subprogram (between `is` and `begin`), declarations in bottom box.
+Must appear at the top of the block, right after the block start icon. May be intercalated with 'declare' insertions.
 
-Must appear near the top of a subprogram diagram (possibly below a 'with' prologue). May be intercalated with 'is' insertions.
+Also used to provide declarations in the declarative region of a subprogram (between `is` and `begin`), declarations in bottom box.
 
-+ Also used to provide the visible partial view of a private type. If not present, a private type will have no partial view.
-  + If it begins with 'type' then it is emitted verbatim
-  + If not, then the type name and discriminant are emitted before
+Must appear near the top of a subprogram diagram (possibly below a 'with' prologue). May be intercalated with 'declare' insertions.
 
-+ Also used to provide a visible declaration of an expression function declared in the private part or body.
-  + Being non-empty is enough to emit the full declaration.
+#### for
+
+Emits a representation clause, text after 'for' and up to 'use' in bottom box.
+
+Used to have proper indentation of representation clauses present in the same diagram defining a type (for locality).
+
+#### when
+
+Used to define a loop filter (Ada 2022), condition in bottom box. When merged takes 'and then' of all conditions.
 
 #### with
 
 Used to provide aspect specifications, single clause (preferrably) in bottom box. When merged, all clauses appear separated by commas after `with`.
 
-Must appear together with an 'is' prologue when used in private types and expression functions (as it pertains to the visible declaration).
+Must appear together with a 'visible' prologue when used in private types and expression functions (as it pertains to the visible declaration).
+
+#### visible
+
+Used to provide the visible partial view of a private type. If not present, a private type will have no partial view.
+
++ If the text begins with 'type' then it is emitted verbatim
++ If not, then 'type', the type name and the (optional) discriminant are emitted before the text, so the text must begin with 'is'
+
+Also used to provide a visible declaration of an expression function declared in the private part or body.
+
++ Being non-empty (e.g., a comment) is enough to emit the full declaration (name, parameters, return type).
+
+Also used to provide a visible declaration for a 'declare' diagram in the private part, e.g., for deferred constants.
 
 ### Blocks
 
