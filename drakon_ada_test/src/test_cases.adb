@@ -6,6 +6,10 @@ package body Test_Cases is
       --  Item 298
       range 0 .. 1;
 
+   --  Diagram Swap_Float
+   --  Item 847
+   procedure Swap_Float is new Exchange (Float);
+
    function Complex_Silhouette (
       Flag1 : Boolean;
       Flag2 : Boolean
@@ -161,6 +165,19 @@ package body Test_Cases is
          Put_Line ("Bad program");
    end Body_Exception;
 
+   procedure CAB (
+      A, B, C : in out Thing
+   )
+   is
+      --  Item 853
+      procedure Swap is
+         new Exchange (Item => Thing);
+   begin
+      --  Item 854
+      Swap (A, B);
+      Swap (A, C);
+   end CAB;
+
    procedure Declare_Block
    is begin
       declare
@@ -256,6 +273,17 @@ package body Test_Cases is
          Put_Line (Nested_Type (X)'Image);
       end;
    end Declare_Nested_Type;
+
+   procedure Exchange (
+      X, Y : in out Item
+   )
+   is
+      --  Item 841
+      T : Item;
+   begin
+      --  Item 840
+      T := X; X := Y; Y := T;
+   end Exchange;
 
    function Extended_Return return Simple_Array
    is begin

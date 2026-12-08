@@ -180,6 +180,12 @@ package Test_Cases is
       X : Integer
    );
 
+   generic
+	type Thing is private;
+   procedure CAB (
+      A, B, C : in out Thing
+   );
+
    procedure Declare_Block;
 
    procedure Declare_Block_Named_Nested;
@@ -192,6 +198,12 @@ package Test_Cases is
 
    procedure Declare_Nested_Type (
       X : Integer
+   );
+
+   generic
+	type Item is private;
+   procedure Exchange (
+      X, Y : in out Item
    );
 
    function Extended_Return return Simple_Array;
