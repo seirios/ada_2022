@@ -36,7 +36,9 @@ package Trees is
 
 private
 
+   --  Diagram Incomplete_Node
    type Node;
+
    type Tree is
       --  Item 17
       access Node;
