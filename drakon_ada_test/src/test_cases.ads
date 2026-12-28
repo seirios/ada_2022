@@ -207,16 +207,25 @@ package Test_Cases is
    procedure For_Loop_When;
 
    generic
-   type Thing is private;
+      type Elem is (<>);
+   function Generic_Function return Elem;
+
+   generic
+      type Thing is private;
    procedure Generic_Instance (
       A, B, C : in out Thing
    );
 
    generic
-   type Item is private;
+      type Item is private;
    procedure Generic_Procedure (
       X, Y : in out Item
    );
+
+   function Instance_Function
+   is
+      --  Item 883
+      new Generic_Function (Integer);
 
    procedure Multi_Exception (
       X : Integer

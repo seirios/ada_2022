@@ -6,11 +6,6 @@ package body Test_Cases is
       --  Item 298
       range 0 .. 1;
 
-   --  Diagram Declare_Generic_Instance
-   --  Item 847
-   procedure Swap_Float is
-      new Generic_Procedure (Float);
-
    function Complex_Silhouette (
       Flag1 : Boolean;
       Flag2 : Boolean
@@ -51,6 +46,11 @@ package body Test_Cases is
          end;
       end return;
    end Extended_Return_Nested;
+
+   procedure Instance_Procedure
+   is
+      --  Item 871
+      new Generic_Procedure (Float);
 
    procedure Multi_Declare
    is begin
@@ -358,6 +358,12 @@ package body Test_Cases is
          Put_Line (I'Image);
       end loop;
    end For_Loop_When;
+
+   function Generic_Function return Elem
+   is begin
+      --  Item 877
+      return Elem'First;
+   end Generic_Function;
 
    procedure Generic_Instance (
       A, B, C : in out Thing
