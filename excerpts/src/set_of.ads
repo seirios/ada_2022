@@ -7,13 +7,13 @@ package Set_Of is
       --  Item 7
       is private;
 
-   --  Diagram Constants
-   --  Item 67
-   Empty, Full : constant Set;
-
    type List is
       --  Item 13
       array (Positive range <>) of Element;
+
+   --  Diagram Constants.Visible
+   --  Item 73
+   Empty, Full : constant Set;
 
    --  Diagram Contains
    function "<=" (

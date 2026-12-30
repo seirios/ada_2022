@@ -6,7 +6,7 @@ package Test_Cases is
       new Positive;
 
    type Explicit_Limited_Private_Type
-      --  Item 461
+      --  Item 927
       is limited private;
 
    type Limited_Private_Type
@@ -26,17 +26,6 @@ package Test_Cases is
       --  Item 669
       Type_Invariant'Class =>
          Invariant_Check (Private_Type_Tagged_With);
-
-   function Invariant_Check (
-      T : Private_Type_Tagged_With
-   ) return Boolean
-   with
-      --  Item 679
-      Inline;
-
-   function Visible_Expr_Func (
-      X : Integer
-   ) return Integer;
 
    type Integer_Vector is
       --  Item 720
@@ -175,6 +164,19 @@ package Test_Cases is
    subtype Simple_Subtype is
       --  Item 117
       Simple_Type range 0 .. 10;
+
+   --  Diagram Invariant_Check.Visible
+   function Invariant_Check (
+      T : Private_Type_Tagged_With
+   ) return Boolean
+   with
+      --  Item 914
+      Inline;
+
+   --  Diagram Visible_Expr_Func.Visible
+   function Visible_Expr_Func (
+      X : Integer
+   ) return Integer;
 
    procedure Body_Exception (
       X : Integer
