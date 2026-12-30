@@ -5,28 +5,6 @@ package Test_Cases is
       --  Item 291
       new Positive;
 
-   type Explicit_Limited_Private_Type
-      --  Item 927
-      is limited private;
-
-   type Limited_Private_Type
-      --  Item 460
-      is limited private;
-
-   type Private_Hidden_Discriminant is private;
-
-   type Private_Type
-      --  Item 462
-      is private;
-
-   type Private_Type_Tagged_With
-      --  Item 670
-      is tagged private
-   with
-      --  Item 669
-      Type_Invariant'Class =>
-         Invariant_Check (Private_Type_Tagged_With);
-
    type Integer_Vector is
       --  Item 720
       array (Integer range <>) of Integer;
@@ -165,13 +143,37 @@ package Test_Cases is
       --  Item 117
       Simple_Type range 0 .. 10;
 
-   --  Diagram Invariant_Check.Visible
-   function Invariant_Check (
-      T : Private_Type_Tagged_With
-   ) return Boolean
+   --  Diagram Explicit_Limited_Private_Type.Visible
+   type Explicit_Limited_Private_Type
+   is
+      --  Item 923
+      limited private;
+
+   --  Diagram Limited_Private_Type.Visible
+   type Limited_Private_Type
+   is
+      --  Item 929
+      limited private;
+
+   --  Diagram Private_Hidden_Discriminant.Visible
+   --  Item 953
+   type Private_Hidden_Discriminant is private;
+
+   --  Diagram Private_Type.Visible
+   type Private_Type
+   is
+      --  Item 936
+      private;
+
+   --  Diagram Private_Type_Tagged_With.Visible
+   type Private_Type_Tagged_With
+   is
+      --  Item 946
+      tagged private
    with
-      --  Item 914
-      Inline;
+      --  Item 943
+      Type_Invariant'Class =>
+         Invariant_Check (Private_Type_Tagged_With);
 
    --  Diagram Visible_Expr_Func.Visible
    function Visible_Expr_Func (
@@ -289,6 +291,14 @@ package Test_Cases is
    );
 
    function Simple_Return return Boolean;
+
+   --  Diagram Invariant_Check.Visible
+   function Invariant_Check (
+      T : Private_Type_Tagged_With
+   ) return Boolean
+   with
+      --  Item 914
+      Inline;
 
 private
 

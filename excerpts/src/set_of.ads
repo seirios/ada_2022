@@ -3,17 +3,15 @@ generic
    type Element is (<>);
 package Set_Of is
 
-   type Set
-      --  Item 7
-      is private;
-
    type List is
       --  Item 13
       array (Positive range <>) of Element;
 
-   --  Diagram Constants.Visible
-   --  Item 73
-   Empty, Full : constant Set;
+   --  Diagram Set.Visible
+   type Set
+   is
+      --  Item 81
+      private;
 
    --  Diagram Contains
    function "<=" (
@@ -67,6 +65,10 @@ package Set_Of is
       S, T : Set
    ) return Set
    is null;
+
+   --  Diagram Constants.Visible
+   --  Item 73
+   Empty, Full : constant Set;
 
 private
 

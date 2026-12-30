@@ -9,17 +9,23 @@ package Reservation_System is
    )
    is abstract;
 
+   --  Diagram Basic_Reservation.Visible
    type Basic_Reservation
-      --  Item 125
-      is new Reservation with private;
+   is
+      --  Item 191
+      new Reservation with private;
 
+   --  Diagram Nice_Reservation.Visible
    type Nice_Reservation
-      --  Item 134
-      is new Reservation with private;
+   is
+      --  Item 182
+      new Reservation with private;
 
+   --  Diagram Posh_Reservation.Visible
    type Posh_Reservation
-      --  Item 142
-      is new Reservation with private;
+   is
+      --  Item 174
+      new Reservation with private;
 
 private
 
