@@ -143,6 +143,12 @@ package Test_Cases is
       --  Item 117
       Simple_Type range 0 .. 10;
 
+   --  Diagram Declare_Spec_Package
+   package Simple_Spec_Package is
+      --  Item 869
+      Pi : constant := 3.1416;
+   end Simple_Spec_Package;
+
    --  Diagram Explicit_Limited_Private_Type.Visible
    type Explicit_Limited_Private_Type
    is
