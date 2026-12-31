@@ -633,4 +633,10 @@ package body Test_Cases is
       --  Item 341
       return False;
    end Simple_Return;
+
+begin
+
+   --  Diagram Package_Init
+   --  Item 959
+   X := 0;
 end Test_Cases;

@@ -175,6 +175,10 @@ package Test_Cases is
       Type_Invariant'Class =>
          Invariant_Check (Private_Type_Tagged_With);
 
+   --  Diagram Simple_Declare
+   --  Item 965
+   X : Integer;
+
    --  Diagram Visible_Expr_Func.Visible
    function Visible_Expr_Func (
       X : Integer
